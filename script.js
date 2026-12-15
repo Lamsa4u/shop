@@ -7,7 +7,7 @@ const CONFIG = {
   unitPrice: 2000,
   oldPrice: 2500,
   // ⚠️ ضعي هنا رابط الـ Endpoint الخاص بـ Formgrid لاحقاً
-  formEndpoint: 'https://formgrid.dev/f/REPLACE_ME'
+  formEndpoint: 'https://script.google.com/macros/s/AKfycbycyuYi8xa48ddD0lZi5VGynCGvkCHQzCyeGRn-O3f-u24tnAdZeATyWQNNxQj143nZ/exec'
 };
 
 /* ---------- عناصر DOM ---------- */
