@@ -9,6 +9,7 @@ const CONFIG = {
   formEndpoint: 'https://script.google.com/macros/s/AKfycbycyuYi8xa48ddD0lZi5VGynCGvkCHQzCyeGRn-O3f-u24tnAdZeATyWQNNxQj143nZ/exec'
 };
 
+/* ---------- عناصر DOM ---------- */
 const $    = (s) => document.querySelector(s);
 const byId = (id) => document.getElementById(id);
 
@@ -18,24 +19,31 @@ const els = {
   sizeGuideBtn: byId('sizeGuideBtn'),
   sizeModal:    byId('sizeModal'),
   closeSizeModal: byId('closeSizeModal'),
+
   summarySize:  byId('summarySize'),
   summaryTotal: byId('summaryTotal'),
   qtyMinus:     byId('qtyMinus'),
   qtyValue:     byId('qtyValue'),
   qtyPlus:      byId('qtyPlus'),
+
   orderForm:    byId('orderForm'),
   submitBtn:    byId('submitBtn'),
+
   scrollToOrder: byId('scrollToOrder'),
   stickyBtn:     byId('stickyBtn'),
+
   successModal: byId('successModal'),
   successMsg:   byId('successMsg'),
   successClose: byId('successClose'),
+
   toast:        byId('toast')
 };
 
+/* ---------- الحالة ---------- */
 let selectedSize = 'M';
 let qty = 1;
 
+/* ---------- أدوات ---------- */
 const fmt = (n) => n.toLocaleString('en-US') + ' ' + CONFIG.currency;
 
 function updateSummary(){
@@ -44,24 +52,35 @@ function updateSummary(){
   els.summaryTotal.textContent = fmt(CONFIG.unitPrice * qty);
 }
 
+/* ---------- اختيار المقاس ---------- */
 els.sizes.addEventListener('click', (e) => {
   const chip = e.target.closest('.size-chip');
   if(!chip) return;
+
   selectedSize = chip.dataset.size;
   document.querySelectorAll('.size-chip')
     .forEach(c => c.classList.toggle('active', c === chip));
+
   els.sizeError.textContent = '';
   updateSummary();
 });
 
+/* ---------- الكمية ---------- */
 els.qtyMinus.addEventListener('click', () => {
-  if(qty > 1){ qty--; updateSummary(); }
+  if(qty > 1){
+    qty--;
+    updateSummary();
+  }
 });
 
 els.qtyPlus.addEventListener('click', () => {
-  if(qty < 10){ qty++; updateSummary(); }
+  if(qty < 10){
+    qty++;
+    updateSummary();
+  }
 });
 
+/* ---------- دليل المقاسات ---------- */
 els.sizeGuideBtn.addEventListener('click', () => {
   els.sizeModal.classList.add('open');
 });
@@ -72,18 +91,20 @@ els.sizeModal.addEventListener('click', (e) => {
   if(e.target === els.sizeModal) els.sizeModal.classList.remove('open');
 });
 
+/* ---------- التمرير إلى نموذج الطلب ---------- */
 function scrollToOrder(){
   byId('orderSection').scrollIntoView({ behavior:'smooth', block:'start' });
 }
 els.scrollToOrder.addEventListener('click', scrollToOrder);
 els.stickyBtn.addEventListener('click', scrollToOrder);
 
+/* ---------- التحقق من الحقول ---------- */
 const PHONE_RE = /^(?:\+213|0)(5|6|7)[0-9]{8}$/;
-const GUELMA_RE = /قالمة|قالمه|قالما|guelma/i;
 
 function setError(id, msg){
   const input = byId(id);
   const err = document.querySelector(`[data-error="${id}"]`);
+
   if(msg){
     input.classList.add('invalid');
     err.textContent = msg;
@@ -103,10 +124,9 @@ function validateForm(){
   ok = setError('fName',    name.length < 3 ? 'يرجى إدخال الاسم واللقب' : '') && ok;
   ok = setError('fPhone',   PHONE_RE.test(phone) ? '' : 'رقم غير صحيح (مثال: 0661234567)') && ok;
 
-  if(address.length < 8){
-    ok = setError('fAddress', 'يرجى إدخال العنوان الكامل') && ok;
-  }else if(!GUELMA_RE.test(address)){
-    ok = setError('fAddress', 'التوصيل متوفر داخل ولاية قالمة فقط') && ok;
+  // العنوان: أي نص أكثر من 4 حروف (عربي أو لاتيني أو أرقام أو رموز)
+  if(address.length <= 4){
+    ok = setError('fAddress', 'يرجى إدخال عنوان مكون من أكثر من 4 حروف') && ok;
   }else{
     ok = setError('fAddress', '') && ok;
   }
@@ -115,6 +135,7 @@ function validateForm(){
     els.sizeError.textContent = 'يرجى اختيار المقاس';
     ok = false;
   }
+
   return ok;
 }
 
@@ -157,7 +178,7 @@ els.orderForm.addEventListener('submit', async (e) => {
       body: JSON.stringify(payload)
     });
     if(!res.ok) throw new Error('HTTP ' + res.status);
-    openSuccess(false);
+    openSuccess();
 
     els.orderForm.reset();
     qty = 1;
@@ -172,7 +193,8 @@ els.orderForm.addEventListener('submit', async (e) => {
   }
 });
 
-function openSuccess(isDemo){
+/* ---------- النجاح ---------- */
+function openSuccess(){
   els.successMsg.textContent = 'سنتواصل معك هاتفياً في أقرب وقت لتأكيد الطلب وموعد التوصيل. الدفع عند الاستلام.';
   els.successModal.classList.add('open');
 }
@@ -184,6 +206,7 @@ els.successModal.addEventListener('click', (e) => {
   if(e.target === els.successModal) els.successModal.classList.remove('open');
 });
 
+/* ---------- الإشعار ---------- */
 let toastTimer;
 function showToast(msg){
   els.toast.textContent = msg;
@@ -192,6 +215,7 @@ function showToast(msg){
   toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2200);
 }
 
+/* ---------- إغلاق بـ Escape ---------- */
 document.addEventListener('keydown', (e) => {
   if(e.key === 'Escape'){
     els.sizeModal.classList.remove('open');
@@ -199,4 +223,5 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+/* ---------- الإقلاع ---------- */
 updateSummary();
