@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF5EE" />
+  <title>بيجامة شتوية دافئة | لمسة</title>
+  <meta name="description" content="بيجامة شتوية دافئة بنقشة الدبدوب، مريحة وناعمة. توصيل مجاني داخل ولاية قالمة، الدفع عند الاستلام، إرجاع سهل." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== الشريط العلوي ===== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand">لمسة</span>
+      <span class="promo-pill">🚚 توصيل مجاني · 💵 الدفع عند الاستلام</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== بطاقة المنتج الرئيسية ===== -->
+    <section class="product-hero">
+      <div class="image-wrap">
+        <span class="badge">الأكثر طلباً</span>
+        <span class="badge badge-urgency">كمية محدودة ⏳</span>
+        <img src="images/teddy-pajama.jpg"
+             alt="بيجامة شتوية دافئة وناعمة مصنوعة من الفرو الناعم بنقشة الدبدوب"
+             id="mainImage"
+             onerror="this.src='images/placeholder.jpg'; this.alt='الصورة قيد التحديث';" />
+      </div>
+
+      <div class="product-info">
+        <h1 class="product-title">بيجامة شتوية دافئة</h1>
+
+        <div class="price-row">
+          <span class="price-now" id="unitPriceText">2,000 دج</span>
+          <span class="price-old">2,500 دج</span>
+          <span class="discount-tag">-20%</span>
+        </div>
+
+        <p class="product-desc">
+          بيجامة شتوية دافئة ومريحة مصنوعة من الفرو الناعم، مثالية لأيام الشتاء البارد،
+          تمنحكي إحساسًا بالدفء والأناقة. <strong>جودة عالية وكمية محدودة.</strong>
+        </p>
+
+        <!-- اختيار المقاس -->
+        <div class="size-block">
+          <div class="size-head">
+            <span class="label">اختاري المقاس</span>
+            <button type="button" class="size-guide-btn" id="sizeGuideBtn">دليل المقاسات؟</button>
+          </div>
+          <div class="sizes" id="sizes" role="radiogroup" aria-label="المقاسات">
+            <button type="button" class="size-chip" data-size="S">S</button>
+            <button type="button" class="size-chip active" data-size="M">M</button>
+            <button type="button" class="size-chip" data-size="L">L</button>
+            <button type="button" class="size-chip" data-size="XL">XL</button>
+          </div>
+          <p class="sizes-note">✓ جميع المقاسات متوفرة (S – XL)</p>
+          <small class="size-error" id="sizeError"></small>
+        </div>
+
+        <!-- نقاط الثقة -->
+        <ul class="trust-list">
+          <li>
+            <span class="t-ico">🚚</span>
+            <span><strong>توصيل مجاني</strong> حتى لباب الدار — داخل ولاية قالمة فقط</span>
+          </li>
+          <li>
+            <span class="t-ico">💵</span>
+            <span>الدفع عند الاستلام — بدون دفع مسبق</span>
+          </li>
+          <li>
+            <span class="t-ico">↩️</span>
+            <span>ما عجباتكش؟ ترجعيها بكل سهولة للمستودع</span>
+          </li>
+          <li>
+            <span class="t-ico">🧸</span>
+            <span>جودة عالية — كمية محدودة</span>
+          </li>
+        </ul>
+
+        <button type="button" class="btn-cta" id="scrollToOrder">
+          اطلبي الآن
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== المميزات ===== -->
+    <section class="features">
+      <div class="feature-card">
+        <span class="f-emoji">☁️</span>
+        <h3>دفء ناعم</h3>
+        <p>فرو شيربا كثيف يحبس الدفء دون ثقل.</p>
+      </div>
+      <div class="feature-card">
+        <span class="f-emoji">🧸</span>
+        <h3>تصميم لطيف</h3>
+        <p>نقشة دبدوب كريمي وبني دافئة ومحبوبة.</p>
+      </div>
+      <div class="feature-card">
+        <span class="f-emoji">✨</span>
+        <h3>راحة يومية</h3>
+        <p>قصّة واسعة تسمح بحرية الحركة في المنزل.</p>
+      </div>
+    </section>
+
+    <!-- ===== نموذج الطلب ===== -->
+    <section class="order-section" id="orderSection">
+      <div class="order-card">
+        <div class="order-head">
+          <h2>إتمام الطلب</h2>
+          <p>املئي معلوماتك وسنتصل بك لتأكيد الطلب والتوصيل.</p>
+        </div>
+
+        <form id="orderForm" novalidate>
+
+          <!-- ملخص المنتج -->
+          <div class="mini-summary">
+            <div class="mini-row">
+              <span>المنتج</span>
+              <strong>بيجامة شتوية دافئة</strong>
+            </div>
+            <div class="mini-row">
+              <span>المقاس المختار</span>
+              <strong id="summarySize">M</strong>
+            </div>
+            <div class="mini-row qty-row">
+              <span>الكمية</span>
+              <div class="stepper">
+                <button type="button" id="qtyMinus" aria-label="تقليل">−</button>
+                <span id="qtyValue">1</span>
+                <button type="button" id="qtyPlus" aria-label="زيادة">+</button>
+              </div>
+            </div>
+            <div class="mini-row total-mini">
+              <span>المجموع</span>
+              <strong id="summaryTotal">2,000 دج</strong>
+            </div>
+            <div class="mini-row total-mini">
+              <span>التوصيل</span>
+              <strong style="color:#4E3020;">مجاني 🚚</strong>
+            </div>
+            <p class="delivery-note">✓ التوصيل مجاني حتى لباب الدار — مدة الشحن لا تتعدى 48 ساعة بعد تأكيد الطلب</p>
+          </div>
+
+          <div class="field">
+            <label for="fName">الاسم واللقب</label>
+            <input type="text" id="fName" autocomplete="name" placeholder="مثال: أمينة بن علي" />
+            <small class="error" data-error="fName"></small>
+          </div>
+
+          <div class="field">
+            <label for="fPhone">رقم الهاتف</label>
+            <input type="tel" id="fPhone" inputmode="tel" autocomplete="tel"
+                   placeholder="0661234567" dir="ltr" />
+            <small class="error" data-error="fPhone"></small>
+          </div>
+
+          <div class="field">
+            <label for="fAddress">العنوان داخل ولاية قالمة</label>
+            <textarea id="fAddress" rows="3"
+                      placeholder="قالمة / البلدية / الحي / الشارع / رقم الباب"></textarea>
+            <small class="error" data-error="fAddress"></small>
+          </div>
+
+          <button type="submit" class="btn-cta submit-btn" id="submitBtn">
+            تأكيد الطلب — الدفع عند الاستلام
+          </button>
+
+          <p class="privacy-note">🔒 معلوماتك تُستخدم فقط لتوصيل طلبك.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== الشريط السفلي الثابت للهاتف ===== -->
+  <div class="sticky-bar" id="stickyBar">
+    <div class="sticky-price">
+      <span class="sp-now" id="stickyPrice">2,000 دج</span>
+      <span class="sp-old">2,500 دج</span>
+    </div>
+    <button type="button" class="sticky-btn" id="stickyBtn">اطلبي الآن</button>
+  </div>
+
+  <!-- ===== نافذة دليل المقاسات ===== -->
+  <div class="modal" id="sizeModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>دليل المقاسات</h3>
+        <button class="close-btn" id="closeSizeModal" aria-label="إغلاق">✕</button>
+      </div>
+      <table class="size-table">
+        <thead>
+          <tr><th>المقاس</th><th>الوزن التقريبي</th><th>الطول</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>S</td><td>40 – 52 كغ</td><td>150 – 158 سم</td></tr>
+          <tr><td>M</td><td>52 – 62 كغ</td><td>158 – 165 سم</td></tr>
+          <tr><td>L</td><td>62 – 72 كغ</td><td>165 – 172 سم</td></tr>
+          <tr><td>XL</td><td>72 – 82 كغ</td><td>172+ سم</td></tr>
+        </tbody>
+      </table>
+      <p class="modal-tip">إذا كنتِ بين مقاسين، ننصحك باختيار المقاس الأكبر للراحة.</p>
+    </div>
+  </div>
+
+  <!-- ===== نافذة النجاح ===== -->
+  <div class="modal" id="successModal" role="dialog" aria-modal="true">
+    <div class="modal-card success-card">
+      <div class="success-icon">✓</div>
+      <h3>تم استلام طلبك بنجاح</h3>
+      <p id="successMsg">سنتواصل معك هاتفياً في أقرب وقت لتأكيد الطلب والتوصيل.</p>
+      <button type="button" class="btn-cta" id="successClose">حسناً، شكراً</button>
+    </div>
+  </div>
+
+  <!-- ===== إشعار ===== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
