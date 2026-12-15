@@ -196,11 +196,11 @@ els.orderForm.addEventListener('submit', async (e) => {
       console.warn('⚠️ لم يُضبط formEndpoint. الطلب لم يُرسل فعلياً.', payload);
       openSuccess(true);
     }else{
-      const res = await fetch(CONFIG.formEndpoint, {
+const res = await fetch(CONFIG.formEndpoint, {
   method: 'POST',
-  redirect: 'follow',
+  redirect: 'follow',  // ضروري لاتباع إعادة التوجيه 302
   headers: {
-    'Content-Type': 'text/plain;charset=utf-8'
+    'Content-Type': 'text/plain;charset=utf-8'  // ⬅️ وليس application/json
   },
   body: JSON.stringify(payload)
 });
