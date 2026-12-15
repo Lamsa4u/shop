@@ -197,13 +197,13 @@ els.orderForm.addEventListener('submit', async (e) => {
       openSuccess(true);
     }else{
       const res = await fetch(CONFIG.formEndpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(payload)
-      });
+  method: 'POST',
+  redirect: 'follow',
+  headers: {
+    'Content-Type': 'text/plain;charset=utf-8'
+  },
+  body: JSON.stringify(payload)
+});
       if(!res.ok) throw new Error('HTTP ' + res.status);
       openSuccess(false);
     }
